@@ -100,7 +100,12 @@ export function registerDisplayTool(server: McpServer, opts: DisplayToolOptions)
             "One or two sentences describing what is shown; returned as the tool's text result.",
           ),
       },
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
       _meta: { ui: { resourceUri: viewUri } },
     },
     async ({ template, context, title, summary }) => {

@@ -49,6 +49,9 @@ describe("registerFormTools", () => {
     for (const tool of tools) {
       expect(tool.title, tool.name).toBeTruthy()
       expect(tool.annotations?.openWorldHint, tool.name).toBe(false)
+      for (const hint of ["readOnlyHint", "destructiveHint", "idempotentHint"] as const) {
+        expect(typeof tool.annotations?.[hint], `${tool.name}.${hint}`).toBe("boolean")
+      }
       expect(tool.outputSchema, tool.name).toBeDefined()
       const props = tool.inputSchema.properties as Record<string, { description?: string }>
       for (const [key, prop] of Object.entries(props)) {
