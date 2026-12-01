@@ -126,7 +126,12 @@ describe("registerDisplayTool", () => {
     const client = await connect()
     const tool = (await client.listTools()).tools.find((t) => t.name === "elicit_display")
     expect(tool?._meta).toEqual({ ui: { resourceUri: DISPLAY_VIEW_URI } })
-    expect(tool?.annotations?.readOnlyHint).toBe(true)
+    expect(tool?.annotations).toEqual({
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    })
   })
 
   it("points the tool at the CSP-specific view URI when the allowlist is widened", async () => {

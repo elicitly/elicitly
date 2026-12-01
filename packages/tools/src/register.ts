@@ -74,7 +74,12 @@ export function registerFormTools(
             'Present only when confirmed is null: "dismissed" = the elicitation was closed unanswered (including timeout), "error" = it failed.',
           ),
       }),
-      annotations: { destructiveHint: false, openWorldHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     async ({ message, labels, timeoutSeconds }) => {
       const result = await confirm(elicit, message, { labels, timeoutSeconds })
@@ -128,7 +133,12 @@ export function registerFormTools(
             "Present only when probeElicitation was true: the live round-trip's attempted/action/latencyMs/verdict.",
           ),
       }),
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     async ({ probeElicitation }) => {
       const report = await doctor({ clientView, elicit, serverInfo }, probeElicitation ?? false)
@@ -172,7 +182,12 @@ export function registerFormTools(
             "On accept, the submitted values keyed by requestedSchema property name; null for every other action.",
           ),
       }),
-      annotations: { destructiveHint: false, openWorldHint: false },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     async ({ message, requestedSchema, timeoutSeconds }) => {
       const result = await elicitForm(
