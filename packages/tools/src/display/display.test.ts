@@ -74,6 +74,18 @@ describe("renderTemplate", () => {
     const r = await renderTemplate("{% badtag %}", {})
     expect(r.ok).toBe(false)
   })
+
+  // package.json sits in the working directory the tests run from, so each
+  // tag would read it if the engine could load files.
+  it.each([
+    "{% include 'package.json' %}",
+    "{% render 'package.json' %}",
+    "{% layout 'package.json' %}x",
+  ])("can't read files: %s", async (template) => {
+    const r = await renderTemplate(template, {})
+    expect(r.ok).toBe(false)
+    expect(JSON.stringify(r)).not.toContain("@elicitly/tools")
+  })
 })
 
 describe("displayCsp", () => {

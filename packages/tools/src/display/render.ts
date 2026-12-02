@@ -4,6 +4,10 @@ import { Liquid } from "liquidjs"
 export const MAX_TEMPLATE_CHARS = 32 * 1024
 
 const engine = new Liquid({
+  // An empty in-memory template set replaces LiquidJS's default file loader,
+  // so {% include %}, {% render %} and {% layout %} can't read files from the
+  // server's working directory: templates come from callers, including models.
+  templates: {},
   outputEscape: "escape",
   ownPropertyOnly: true,
   // JavaScript-style truthiness: 0/""/null/undefined/false are falsy (empty
