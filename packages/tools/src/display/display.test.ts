@@ -133,6 +133,17 @@ describe("buildFrameDocument", () => {
   })
 })
 
+describe("buildViewHtml", () => {
+  // The template's HTML runs only inside the sandboxed srcdoc frame. Put into
+  // the view itself, its event-handler attributes would run with the view's
+  // access to the host, so nothing may insert it there as HTML.
+  it("never inserts template HTML into the view", () => {
+    const view = buildViewHtml("9.9.9")
+    expect(view).not.toMatch(/innerHTML|outerHTML|insertAdjacentHTML|document\.write/)
+    expect(view).toContain("frame.srcdoc = doc")
+  })
+})
+
 describe("registerDisplayTool", () => {
   it("links elicit_display to the view through _meta.ui.resourceUri", async () => {
     const client = await connect()

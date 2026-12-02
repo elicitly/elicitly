@@ -111,7 +111,7 @@ h1{flex:1;margin:0;font-size:15px;font-weight:600}
 button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--border);border-radius:6px;padding:2px 10px;cursor:pointer}
 button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 iframe{display:block;width:100%;height:0;border:0}
-#direct{padding:12px}
+#direct{padding:12px;white-space:pre-wrap}
 #note{display:none;margin:0 12px;color:var(--muted);font-size:12px}
 </style></head>
 <body>
@@ -202,13 +202,15 @@ iframe{display:block;width:100%;height:0;border:0}
     frame.srcdoc = doc;
     setTimeout(function () {
       if (frameSeen) return;
-      // The nested frame never reported in: mount the markup directly. Template
-      // scripts don't run on this path (innerHTML never executes them).
+      // The nested frame never reported in: show the template's text only.
+      // Its HTML must never enter the view, where event-handler attributes
+      // would run with the view's access to the host. A DOMParser document is
+      // inert: nothing in it runs or loads.
       frame.hidden = true;
       var direct = document.getElementById("direct");
-      direct.innerHTML = d.html;
+      direct.textContent = new DOMParser().parseFromString(d.html, "text/html").body.textContent || "";
       direct.hidden = false;
-      showNote("Shown without template scripts (this host blocked the nested frame).");
+      showNote("Shown as plain text (this host blocked the nested frame).");
       log("warning", { event: "frame-fallback", version: VERSION });
     }, 3000);
   }
