@@ -15,12 +15,12 @@
     "url": "https://github.com/elicitly/elicitly",
     "source": "github"
   },
-  "version": "0.8.9",
+  "version": "0.8.10",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "elicitly",
-      "version": "0.8.9",
+      "version": "0.8.10",
       "transport": {
         "type": "stdio"
       }
