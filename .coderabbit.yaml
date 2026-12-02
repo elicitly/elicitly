@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+reviews:
+  auto_review:
+    # CodeRabbit reviews only authors with a seat, and bots have none, so
+    # without this it posts "Review skipped" on each of their PRs:
+    # Dependabot's updates and Changesets' "Version Packages".
+    ignore_usernames:
+      - "dependabot[bot]"
+      - "github-actions[bot]"
