@@ -12,6 +12,10 @@ updates:
     cooldown:
       default-days: 1
     open-pull-requests-limit: 10
+    ignore:
+      # The packages support Node >=22 (engines), so @types/node stays on 22.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       npm:
         patterns: ["*"]
