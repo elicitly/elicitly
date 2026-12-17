@@ -52,7 +52,13 @@ function fnv1a(input: string): string {
  * reportSize in the view), routes link clicks to the view (which asks the host
  * to open them via ui/open-link), and applies theme changes the view relays
  * from the host (the sandboxed frame has no other way to learn them; inline
- * color-scheme outranks the layered default). */
+ * color-scheme outranks the layered default).
+ *
+ * A click on a link of any other scheme does nothing, except in-page
+ * anchors (`about:srcdoc#…`), `mailto:` and `tel:`. The frame has only the
+ * host's Content-Security-Policy, which may allow inline script, so a
+ * `javascript:` or `data:` URL taken from context into an `href` would
+ * otherwise run when clicked. */
 const FRAME_JS =
   "(function(){var p=function(m){parent.postMessage(m,'*')};" +
   "addEventListener('message',function(e){var m=e.data;if(e.source!==parent||!m||m.elicitly!=='theme')return;" +
@@ -60,8 +66,9 @@ const FRAME_JS =
   "r.setAttribute('data-theme',m.theme);r.style.colorScheme=m.theme});" +
   "var s=function(){p({elicitly:'height',h:Math.ceil(document.documentElement.getBoundingClientRect().height)})};" +
   "addEventListener('load',s);new ResizeObserver(s).observe(document.documentElement);" +
-  "addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');" +
-  "if(a&&/^https?:/i.test(a.href)){e.preventDefault();p({elicitly:'open',url:a.href})}},true);})();"
+  "addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href],area[href]');" +
+  "if(!a)return;if(/^https?:$/.test(a.protocol)){e.preventDefault();p({elicitly:'open',url:a.href})}" +
+  "else if(!/^(about|mailto|tel):$/.test(a.protocol))e.preventDefault()},true);})();"
 
 // The frame document is assembled in the view, not on the server: hosts replay
 // stored tool results through the current view, so anything baked into a result
@@ -226,7 +233,8 @@ iframe{display:block;width:100%;height:0;border:0}
         frameSeen = true;
         var h = Number(m.h);
         if (h > 0) frame.style.height = Math.min(h, 4000) + "px";
-      } else if (m.elicitly === "open" && typeof m.url === "string") {
+      } else if (m.elicitly === "open" && typeof m.url === "string" && /^https?:/i.test(m.url)) {
+        // Any script in the frame can post this, so only web URLs reach the host.
         request("ui/open-link", { url: m.url }).catch(function (err) {
           log("warning", { event: "open-link-failed", url: m.url, error: String(err && err.message || err) });
         });
