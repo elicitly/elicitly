@@ -133,6 +133,24 @@ describe("buildFrameDocument", () => {
   })
 })
 
+describe("frame links", () => {
+  // The frame has only the host's CSP, which may allow inline script, so a
+  // javascript: or data: URL from context in an href would run when clicked.
+  it("cancels clicks on links that aren't web, mail, phone or in-page", () => {
+    const doc = buildFrameDocument("<p>hi</p>")
+    expect(doc).toContain("closest('a[href],area[href]')")
+    expect(doc).toContain("if(/^https?:$/.test(a.protocol)){e.preventDefault();p({elicitly:'open'")
+    expect(doc).toContain("else if(!/^(about|mailto|tel):$/.test(a.protocol))e.preventDefault()")
+  })
+
+  it("asks the host to open only http(s) URLs", () => {
+    const view = buildViewHtml("9.9.9")
+    expect(view).toContain(
+      'm.elicitly === "open" && typeof m.url === "string" && /^https?:/i.test(m.url)',
+    )
+  })
+})
+
 describe("buildViewHtml", () => {
   // The template's HTML runs only inside the sandboxed srcdoc frame. Put into
   // the view itself, its event-handler attributes would run with the view's
