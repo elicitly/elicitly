@@ -19,7 +19,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "@changesets/cli": "^3.2.0",
-    "turbo": "^2.11.15",
+    "turbo": "^2.11.17",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
