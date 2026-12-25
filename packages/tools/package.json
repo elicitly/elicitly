@@ -43,7 +43,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "catalog:",
-    "liquidjs": "^10.31.0",
+    "liquidjs": "^10.31.1",
     "zod": "catalog:"
   },
   "devDependencies": {
